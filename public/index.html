@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage | Professional Student System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Login Screen Overlay -->
+    <div id="login-screen" class="login-overlay">
+        <div class="login-card fade-in">
+            <div class="login-header">
+                <div class="logo-icon-wrapper">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h2>EduManage Portal</h2>
+                <p>Sign in to access your dashboard</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="login-username" placeholder="Enter username" required autocomplete="off">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="Enter password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary btn-full">
+                    <span>Sign In</span> <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            <div class="login-hints">
+                <p><strong>Demo Credentials:</strong></p>
+                <div class="hint-badges">
+                    <span class="badge badge-light">Admin: admin / admin123</span>
+                    <span class="badge badge-dark">Faculty: faculty / faculty123</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard hidden" id="main-dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> EduManage</h2>
+            </div>
+            <ul class="nav-links">
+                <li id="nav-students" class="active" onclick="switchTab('students')">
+                    <i class="fas fa-users"></i> <span>Students Directory</span>
+                </li>
+                <li id="nav-analytics" onclick="switchTab('analytics')">
+                    <i class="fas fa-chart-pie"></i> <span>Analytics</span>
+                </li>
+                <li id="nav-security" onclick="switchTab('security')">
+                    <i class="fas fa-shield-alt"></i> <span>Security Logs</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <p>System v2.4 Pro</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-title">
+                    <h1 id="dashboard-title">Admin Dashboard</h1>
+                    <p class="subtitle" id="dashboard-subtitle">Full system control and database management</p>
+                </div>
+                <div class="user-profile-card">
+                    <div class="user-info">
+                        <span id="user-display-name" class="user-name">Admin User</span>
+                        <span id="user-role-badge" class="role-tag">Administrator</span>
+                    </div>
+                    <button class="btn-logout" onclick="logout()" title="Logout">
+                        <i class="fas fa-power-off"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+
+                <!-- TAB 1: STUDENTS DIRECTORY -->
+                <div id="view-students" class="tab-view">
+                    <!-- Add Student Form (Admin Only) -->
+                    <section class="form-section card fade-in" id="admin-form-section">
+                        <div class="card-header-flex">
+                            <h3><i class="fas fa-user-plus"></i> Register New Student</h3>
+                            <span class="card-pill">Secure Entry</span>
+                        </div>
+                        <form id="student-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="name">Full Name</label>
+                                    <input type="text" id="name" placeholder="e.g. Alex Morgan" required
+                                        autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="roll_no">Roll Number</label>
+                                    <input type="text" id="roll_no" placeholder="e.g. CS-2026-042" required
+                                        autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="batch">Batch / Class</label>
+                                    <input type="text" id="batch" placeholder="e.g. Batch A - 2026" required
+                                        autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="attendance">Attendance (%)</label>
+                                    <input type="number" id="attendance" placeholder="0 - 100" min="0" max="100"
+                                        required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="grade">Academic Grade</label>
+                                    <select id="grade" required>
+                                        <option value="" disabled selected>Select grade tier</option>
+                                        <option value="A+">A+ (Exceptional)</option>
+                                        <option value="A">A (Superior)</option>
+                                        <option value="B">B (Good)</option>
+                                        <option value="C">C (Average)</option>
+                                        <option value="F">F (Action Required)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-check-circle"></i> Save Student Record
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Students Table Section -->
+                    <section class="table-section card fade-in card-spacing">
+                        <div class="card-header-flex">
+                            <h3><i class="fas fa-database"></i> Enrolled Students Directory</h3>
+                            <div class="table-actions-info">
+                                <span class="live-indicator"></span> Live Database
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Roll ID</th>
+                                        <th>Student Name</th>
+                                        <th>Batch</th>
+                                        <th>Attendance</th>
+                                        <th>Grade</th>
+                                        <th id="action-header">Action Control</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="students-table-body">
+                                    <!-- Data injected via script.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- TAB 2: ANALYTICS VIEW -->
+                <div id="view-analytics" class="tab-view hidden fade-in">
+                    <div class="analytics-grid">
+                        <div class="metric-card card metric-blue">
+                            <div class="metric-icon"><i class="fas fa-users"></i></div>
+                            <div>
+                                <h4 id="stat-total">0</h4>
+                                <p>Total Enrolled Students</p>
+                            </div>
+                        </div>
+                        <div class="metric-card card metric-green">
+                            <div class="metric-icon"><i class="fas fa-user-check"></i></div>
+                            <div>
+                                <h4 id="stat-avg-attendance">0%</h4>
+                                <p>Average Batch Attendance</p>
+                            </div>
+                        </div>
+                        <div class="metric-card card metric-red">
+                            <div class="metric-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div>
+                                <h4 id="stat-low-attendance">0</h4>
+                                <p>Low Attendance (&lt;75%)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <section class="card card-spacing">
+                        <h3><i class="fas fa-chart-bar"></i> Performance Summary</h3>
+                        <p class="subtitle subtitle-spacing">Real-time breakdown of institutional records</p>
+                        <div id="analytics-breakdown-content" class="breakdown-list">
+                            <!-- Dynamic Breakdown -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- TAB 3: SECURITY LOGS VIEW -->
+                <div id="view-security" class="tab-view hidden fade-in">
+                    <section class="card">
+                        <h3><i class="fas fa-shield-alt"></i> Active Session & RBAC Security Audit</h3>
+                        <p class="subtitle subtitle-spacing-lg">Tracking permissions and backend security protocols</p>
+
+                        <div class="security-info-box">
+                            <div class="sec-row">
+                                <span class="sec-label">Logged In Account:</span>
+                                <span id="sec-username" class="sec-val">-</span>
+                            </div>
+                            <div class="sec-row">
+                                <span class="sec-label">Assigned Role Privilege:</span>
+                                <span id="sec-role" class="sec-val">-</span>
+                            </div>
+                            <div class="sec-row">
+                                <span class="sec-label">Backend Mutation Access (POST/DELETE):</span>
+                                <span id="sec-mutation" class="sec-val">-</span>
+                            </div>
+                            <div class="sec-row">
+                                <span class="sec-label">Session Authentication Token:</span>
+                                <span class="sec-val text-success"><i class="fas fa-lock"></i> Secured via RBAC Header
+                                    Middleware</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast System -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- External Logic Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+{
+    "name": "student-management-system",
+    "version": "1.0.0",
+    "description": "Full-stack Student Management System with Role-Based Access Control",
+    "main": "app.js",
+    "dependencies": {
+        "cors": "^2.8.5",
+        "express": "^4.18.2",
+        "mysql2": "^3.0.0"
+    }
+}
